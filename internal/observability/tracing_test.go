@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/Sagor31h2/go-notification-service/internal/config"
+	"notification-service/internal/config"
 )
 
 func TestInitTracingNoopWithoutEndpoint(t *testing.T) {

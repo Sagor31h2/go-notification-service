@@ -12,7 +12,7 @@ import (
 	"github.com/pressly/goose/v3"
 	"github.com/pressly/goose/v3/lock"
 
-	"github.com/Sagor31h2/go-notification-service/migrations"
+	"notification-service/migrations"
 )
 
 // NewPool opens a pgx pool and fails fast if the database is unreachable.

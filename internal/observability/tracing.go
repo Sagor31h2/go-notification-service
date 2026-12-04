@@ -11,7 +11,7 @@ import (
 	"go.opentelemetry.io/otel/sdk/resource"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 
-	"github.com/Sagor31h2/go-notification-service/internal/config"
+	"notification-service/internal/config"
 )
 
 // InitTracing installs a global tracer provider that exports over OTLP/gRPC.

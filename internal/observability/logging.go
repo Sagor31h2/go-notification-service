@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/Sagor31h2/go-notification-service/internal/config"
+	"notification-service/internal/config"
 )
 
 const redacted = "[REDACTED]"

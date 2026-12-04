@@ -13,10 +13,10 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/Sagor31h2/go-notification-service/internal/config"
-	"github.com/Sagor31h2/go-notification-service/internal/observability"
-	"github.com/Sagor31h2/go-notification-service/internal/persistence"
-	"github.com/Sagor31h2/go-notification-service/internal/persistence/db"
+	"notification-service/internal/config"
+	"notification-service/internal/observability"
+	"notification-service/internal/persistence"
+	"notification-service/internal/persistence/db"
 )
 
 const tracingShutdownTimeout = 5 * time.Second

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Sagor31h2/go-notification-service/internal/config"
+	"notification-service/internal/config"
 )
 
 func TestRunFailsWhenSetupReturnsEarly(t *testing.T) {

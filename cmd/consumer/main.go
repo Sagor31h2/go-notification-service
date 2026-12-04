@@ -3,8 +3,8 @@ package main
 import (
 	"os"
 
-	"github.com/Sagor31h2/go-notification-service/internal/app"
-	"github.com/Sagor31h2/go-notification-service/internal/config"
+	"notification-service/internal/app"
+	"notification-service/internal/config"
 )
 
 func main() {

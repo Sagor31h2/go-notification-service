@@ -11,10 +11,10 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"github.com/Sagor31h2/go-notification-service/internal/app"
-	"github.com/Sagor31h2/go-notification-service/internal/config"
-	"github.com/Sagor31h2/go-notification-service/internal/observability"
-	"github.com/Sagor31h2/go-notification-service/internal/persistence"
+	"notification-service/internal/app"
+	"notification-service/internal/config"
+	"notification-service/internal/observability"
+	"notification-service/internal/persistence"
 )
 
 func main() {
