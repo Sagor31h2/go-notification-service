@@ -1,0 +1,85 @@
+openapi: 3.1.0
+info:
+  title: Notification Platform API
+  version: 0.1.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /v1/health/live:
+    get:
+      operationId: getHealthLive
+      summary: Liveness probe
+      description: Returns 200 while the process runs. Unauthenticated.
+      security: []
+      responses:
+        "200":
+          description: The process is running.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+  /v1/health/ready:
+    get:
+      operationId: getHealthReady
+      summary: Readiness probe
+      description: Returns 200 only when every dependency check passes. Unauthenticated and exposes no tenant data.
+      security: []
+      responses:
+        "200":
+          description: All dependency checks pass.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+        "503":
+          description: A dependency check failed; the detail names the failing checks.
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+security:
+  - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: "Application credential in the form <key_id>.<secret>. Enforced from Phase 2."
+  schemas:
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          const: ok
+    Problem:
+      type: object
+      description: RFC 9457 problem details.
+      required: [type, title, status, code]
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+        code:
+          type: string
+          description: Stable machine-readable error code.
+        detail:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object
+            required: [field, message]
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+        correlationId:
+          type: string
+          format: uuid
