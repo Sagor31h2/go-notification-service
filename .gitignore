@@ -29,6 +29,13 @@ go.work.sum
 # env file
 .env
 
+# Built binaries
+/bin/
+
+# Local Docker secrets (only *.example is committed)
+deployments/docker/secrets/*
+!deployments/docker/secrets/*.example
+
 # Editor/IDE
 # .idea/
 # .vscode/
